@@ -1,0 +1,6 @@
+{
+  "name": "La cripta del guardián",
+  "description": "Videojuego RPG de acción 3D low poly en el navegador: explora una cripta, enfréntate a esqueletos, consigue la llave y escapa por la puerta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

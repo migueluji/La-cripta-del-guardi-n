@@ -1,0 +1,318 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --fondo-cripta: #0d0b10;
+  --superficie-panel: rgba(16, 14, 21, 0.88);
+  --borde-panel: rgba(212, 175, 55, 0.24);
+  --texto-principal: #f4efe6;
+  --texto-secundario: #b3aa9c;
+  --acento-oro: #eab308;
+  --acento-oro-suave: rgba(234, 179, 8, 0.16);
+  --vida-activa: #dc2626;
+  --vida-brillo: #f87171;
+  --vida-vacia: rgba(255, 255, 255, 0.1);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--fondo-cripta);
+  color: var(--texto-principal);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#contenedor-juego {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#contenedor-juego canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-superior {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.panel-estado {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 248px;
+  padding: 16px 18px;
+  background: var(--superficie-panel);
+  border: 1px solid var(--borde-panel);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.titulo-juego {
+  margin: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--texto-principal);
+  white-space: nowrap;
+}
+
+.fila-vida {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.etiqueta-hud {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  min-width: 34px;
+}
+
+.barra-vida {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.segmento-vida {
+  height: 11px;
+  border-radius: 3px;
+  background: var(--vida-vacia);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.segmento-vida.activo {
+  background: linear-gradient(180deg, var(--vida-brillo), var(--vida-activa));
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.valor-numerico {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+  min-width: 38px;
+  text-align: right;
+}
+
+.estado-llave {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  transition: color 200ms ease;
+}
+
+.estado-llave.recogida {
+  color: #fde047;
+}
+
+.icono-llave {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.estado-llave.recogida .icono-llave {
+  opacity: 1;
+  color: var(--acento-oro);
+  transform: scale(1.08);
+}
+
+.barra-controles {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  background: var(--superficie-panel);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  color: var(--texto-secundario);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.grupo-teclas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tecla {
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+}
+
+.separador,
+.divisor-controles {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.accion-control {
+  margin-left: 2px;
+}
+
+.pantalla-fin {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(7, 6, 10, 0.74);
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.pantalla-fin.oculto {
+  display: none;
+  opacity: 0;
+}
+
+.tarjeta-fin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 28px;
+  background: #14111a;
+  border: 1px solid var(--borde-panel);
+  border-radius: 12px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.68);
+}
+
+.tarjeta-fin.victoria {
+  border-color: rgba(234, 179, 8, 0.55);
+}
+
+.tarjeta-fin.derrota {
+  border-color: rgba(220, 38, 38, 0.5);
+}
+
+.titulo-fin {
+  margin: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--texto-principal);
+  text-wrap: balance;
+}
+
+.tarjeta-fin.victoria .titulo-fin {
+  color: #fde047;
+}
+
+.tarjeta-fin.derrota .titulo-fin {
+  color: #f87171;
+}
+
+.subtitulo-fin {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+.boton-reintentar {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 10px 26px;
+  border: 1px solid rgba(234, 179, 8, 0.48);
+  border-radius: 8px;
+  background: #b45309;
+  color: #fffbeb;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boton-reintentar:hover {
+  background: #d97706;
+}
+
+.boton-reintentar:active {
+  transform: scale(0.97);
+}
+
+.boton-reintentar:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .hud-superior {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .panel-estado {
+    min-width: 0;
+    padding: 12px 14px;
+  }
+
+  .barra-controles {
+    bottom: 12px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmento-vida,
+  .estado-llave,
+  .icono-llave,
+  .pantalla-fin,
+  .boton-reintentar {
+    transition: none;
+  }
+}

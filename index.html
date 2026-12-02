@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La cripta del guardián</title>
+    <meta
+      name="description"
+      content="Videojuego RPG de acción 3D low poly en el navegador: explora una cripta, enfréntate a esqueletos, consigue la llave y escapa por la puerta."
+    />
+    <meta property="og:title" content="La cripta del guardián" />
+    <meta
+      property="og:description"
+      content="Videojuego RPG de acción 3D low poly en el navegador: explora una cripta, enfréntate a esqueletos, consigue la llave y escapa por la puerta."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="assets/icono.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="contenedor-juego" aria-label="Escenario 3D de La cripta del guardián"></div>
+
+    <header class="hud-superior" aria-label="Estado del héroe">
+      <div class="panel-estado">
+        <h1 class="titulo-juego">La cripta del guardián</h1>
+
+        <div class="fila-vida" role="group" aria-label="Puntos de vida">
+          <span class="etiqueta-hud">Vida</span>
+          <div id="barra-vida" class="barra-vida" aria-hidden="true"></div>
+          <span id="texto-vida" class="valor-numerico">5 / 5</span>
+        </div>
+
+        <div id="estado-llave" class="estado-llave" aria-live="polite">
+          <svg
+            class="icono-llave"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="7.5" cy="15.5" r="4.5" />
+            <path d="m21 2-9.6 9.6" />
+            <path d="m15.5 7.5 3 3L22 7l-3-3" />
+          </svg>
+          <span id="texto-llave">Llave: sin recoger</span>
+        </div>
+      </div>
+    </header>
+
+    <aside class="barra-controles" aria-label="Controles">
+      <div class="grupo-teclas">
+        <span class="tecla">WASD</span>
+        <span class="separador">/</span>
+        <span class="tecla">Flechas</span>
+        <span class="accion-control">Moverse</span>
+      </div>
+      <span class="divisor-controles" aria-hidden="true">·</span>
+      <div class="grupo-teclas">
+        <span class="tecla">Espacio</span>
+        <span class="accion-control">Atacar</span>
+      </div>
+    </aside>
+
+    <div
+      id="pantalla-fin"
+      class="pantalla-fin oculto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-fin"
+    >
+      <div class="tarjeta-fin">
+        <h2 id="titulo-fin" class="titulo-fin"></h2>
+        <p id="subtitulo-fin" class="subtitulo-fin"></p>
+        <button id="boton-reintentar" class="boton-reintentar" type="button">
+          Reintentar
+        </button>
+      </div>
+    </div>
+
+    <div id="aviso-webgl" class="pantalla-fin oculto" role="alert">
+      <div class="tarjeta-fin">
+        <h2 class="titulo-fin">WebGL no disponible</h2>
+        <p class="subtitulo-fin">
+          Activa la aceleración por hardware o utiliza un navegador compatible para explorar la cripta.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
